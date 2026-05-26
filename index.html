@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Janhvi Yadav — Full Stack Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">JY<span class="dot">.</span></div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <span class="loader-text" id="loaderText">Initializing...</span>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-dot"></div>
+  </div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-text" id="cursorText"></div>
+
+  <!-- Noise -->
+  <canvas class="noise-canvas" id="noiseCanvas"></canvas>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <span class="theme-icon sun">☀</span>
+    <span class="theme-icon moon">☽</span>
+    <div class="theme-track"></div>
+  </button>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav-logo">JY<span class="dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+      <li><a href="#skills" class="nav-link" data-text="Skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-text="Projects">Projects</a></li>
+      <li><a href="#achievements" class="nav-link" data-text="Achievements">Achievements</a></li>
+      <li><a href="#resume" class="nav-link" data-text="Resume">Resume</a></li>
+      <li><a href="#contact" class="btn-nav">Let's Talk ↗</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mm-inner">
+      <ul>
+        <li><a href="#about" class="mob-link"><span class="mob-num">01</span>About</a></li>
+        <li><a href="#skills" class="mob-link"><span class="mob-num">02</span>Skills</a></li>
+        <li><a href="#projects" class="mob-link"><span class="mob-num">03</span>Projects</a></li>
+        <li><a href="#achievements" class="mob-link"><span class="mob-num">04</span>Achievements</a></li>
+        <li><a href="#resume" class="mob-link"><span class="mob-num">05</span>Resume</a></li>
+        <li><a href="#contact" class="mob-link"><span class="mob-num">06</span>Contact</a></li>
+      </ul>
+      <div class="mm-footer">
+        <span>janhviyadav1274@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal-hero">
+        <span class="pulse-dot"></span>
+        <span class="eyebrow-text">Available for Opportunities</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-name reveal-hero">
+        <span class="name-top">Janhvi</span>
+        <span class="name-bottom"><em>Yadav</em></span>
+      </h1>
+      <div class="hero-role reveal-hero">
+        <span class="role-prefix">I build</span>
+        <span class="role-dynamic" id="roleText"></span><span class="blink-cursor">_</span>
+      </div>
+      <p class="hero-desc reveal-hero">
+        CS undergraduate crafting intelligent, full-stack experiences — from ML-powered cybersecurity to production-ready AI chatbots.
+      </p>
+      <div class="hero-ctas reveal-hero">
+        <a href="#projects" class="cta-primary magnetic">
+          <span class="cta-inner">Explore Work</span>
+          <span class="cta-arrow">→</span>
+          <div class="cta-glow"></div>
+        </a>
+        <a href="#contact" class="cta-secondary magnetic">Say Hello</a>
+      </div>
+      <div class="hero-stats reveal-hero">
+        <div class="hstat">
+          <span class="hstat-n" data-target="200">0</span><span class="hstat-suffix">+</span>
+          <span class="hstat-l">LeetCode Problems</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-n" data-target="4">0</span>
+          <span class="hstat-l">Full-Stack Projects</span>
+        </div>
+        <div class="hstat-sep"></div>
+        <div class="hstat">
+          <span class="hstat-n" data-target="78.1">0</span><span class="hstat-suffix">%</span>
+          <span class="hstat-l">CGPA × 100</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="sec-label sr">
+        <span class="sec-num">01</span>
+        <div class="sec-line"></div>
+        <span class="sec-word">About</span>
+      </div>
+      <div class="about-layout">
+        <div class="about-left sr">
+          <div class="av-wrapper">
+            <div class="av-card">
+              <div class="av-face">
+                <div class="av-initials">JY</div>
+                <div class="av-shine"></div>
+              </div>
+              <div class="av-ring av-ring-1"></div>
+              <div class="av-ring av-ring-2"></div>
+            </div>
+            <div class="av-tag at1"><span>🐍</span> Python</div>
+            <div class="av-tag at2"><span>⚛️</span> React</div>
+            <div class="av-tag at3"><span>🤖</span> AI/ML</div>
+            <div class="av-tag at4"><span>🔒</span> Security</div>
+          </div>
+        </div>
+        <div class="about-right sr">
+          <h2 class="about-headline">
+            I build things that <em>think</em><br>and interfaces that <em>delight</em>.
+          </h2>
+          <p class="about-para">
+            I'm a Computer Science undergraduate at <strong>Pranveer Singh Institute of Technology, Kanpur</strong> — passionate about merging AI capabilities with sleek, production-grade web experiences.
+          </p>
+          <p class="about-para">
+            Whether it's training ML models to detect phishing URLs or building full-stack AI chatbots with multi-mode intelligence — I love creating systems that are not just functional, but genuinely impactful.
+          </p>
+          <div class="about-details">
+            <div class="ad-row"><span class="ad-key">Location</span><span class="ad-val">Kanpur, India 📍</span></div>
+            <div class="ad-row"><span class="ad-key">Education</span><span class="ad-val">B.Tech CSE · 2023–2027</span></div>
+            <div class="ad-row"><span class="ad-key">CGPA</span><span class="ad-val">7.81 / 10</span></div>
+            <div class="ad-row"><span class="ad-key">Status</span><span class="ad-val"><span class="pulse-dot small"></span> Open to Work</span></div>
+          </div>
+          <div class="about-actions">
+            <a href="#projects" class="about-btn">View Projects</a>
+            <a href="mailto:janhviyadav1274@gmail.com" class="about-btn-ghost">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="sec-label sr">
+        <span class="sec-num">02</span>
+        <div class="sec-line"></div>
+        <span class="sec-word">Tech Stack</span>
+      </div>
+      <h2 class="sec-heading sr">Tools I work with</h2>
+
+      <!-- Skill Tabs -->
+      <div class="skill-tabs sr">
+        <button class="stab active" data-tab="languages">Languages</button>
+        <button class="stab" data-tab="frontend">Frontend</button>
+        <button class="stab" data-tab="backend">Backend</button>
+        <button class="stab" data-tab="databases">Databases</button>
+        <button class="stab" data-tab="tools">Tools & Concepts</button>
+      </div>
+
+      <div class="skill-panels">
+        <div class="skill-panel active" id="tab-languages">
+          <div class="sp-grid">
+            <div class="sp-card" data-level="90"><div class="spc-icon">🐍</div><div class="spc-name">Python</div><div class="spc-bar"><div class="spc-fill" data-w="90"></div></div><span class="spc-pct">90%</span></div>
+            <div class="sp-card" data-level="80"><div class="spc-icon">𝙹𝚂</div><div class="spc-name">JavaScript</div><div class="spc-bar"><div class="spc-fill" data-w="80"></div></div><span class="spc-pct">80%</span></div>
+          </div>
+        </div>
+        <div class="skill-panel" id="tab-frontend">
+          <div class="sp-grid">
+            <div class="sp-card" data-level="85"><div class="spc-icon">⚛️</div><div class="spc-name">React.js</div><div class="spc-bar"><div class="spc-fill" data-w="85"></div></div><span class="spc-pct">85%</span></div>
+            <div class="sp-card" data-level="88"><div class="spc-icon">🌐</div><div class="spc-name">HTML / CSS</div><div class="spc-bar"><div class="spc-fill" data-w="88"></div></div><span class="spc-pct">88%</span></div>
+            <div class="sp-card" data-level="75"><div class="spc-icon">🎨</div><div class="spc-name">REST APIs</div><div class="spc-bar"><div class="spc-fill" data-w="75"></div></div><span class="spc-pct">75%</span></div>
+          </div>
+        </div>
+        <div class="skill-panel" id="tab-backend">
+          <div class="sp-grid">
+            <div class="sp-card" data-level="80"><div class="spc-icon">🟢</div><div class="spc-name">Node.js</div><div class="spc-bar"><div class="spc-fill" data-w="80"></div></div><span class="spc-pct">80%</span></div>
+            <div class="sp-card" data-level="78"><div class="spc-icon">🚂</div><div class="spc-name">Express.js</div><div class="spc-bar"><div class="spc-fill" data-w="78"></div></div><span class="spc-pct">78%</span></div>
+            <div class="sp-card" data-level="82"><div class="spc-icon">⚡</div><div class="spc-name">FastAPI</div><div class="spc-bar"><div class="spc-fill" data-w="82"></div></div><span class="spc-pct">82%</span></div>
+          </div>
+        </div>
+        <div class="skill-panel" id="tab-databases">
+          <div class="sp-grid">
+            <div class="sp-card" data-level="78"><div class="spc-icon">🐬</div><div class="spc-name">MySQL</div><div class="spc-bar"><div class="spc-fill" data-w="78"></div></div><span class="spc-pct">78%</span></div>
+            <div class="sp-card" data-level="80"><div class="spc-icon">🍃</div><div class="spc-name">MongoDB</div><div class="spc-bar"><div class="spc-fill" data-w="80"></div></div><span class="spc-pct">80%</span></div>
+          </div>
+        </div>
+        <div class="skill-panel" id="tab-tools">
+          <div class="sp-grid">
+            <div class="sp-card" data-level="85"><div class="spc-icon">🐙</div><div class="spc-name">Git / GitHub</div><div class="spc-bar"><div class="spc-fill" data-w="85"></div></div><span class="spc-pct">85%</span></div>
+            <div class="sp-card" data-level="82"><div class="spc-icon">🧠</div><div class="spc-name">DSA</div><div class="spc-bar"><div class="spc-fill" data-w="82"></div></div><span class="spc-pct">82%</span></div>
+            <div class="sp-card" data-level="78"><div class="spc-icon">💻</div><div class="spc-name">OOPs / DBMS</div><div class="spc-bar"><div class="spc-fill" data-w="78"></div></div><span class="spc-pct">78%</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <div class="sec-label sr">
+        <span class="sec-num">04</span>
+        <div class="sec-line"></div>
+        <span class="sec-word">Projects</span>
+      </div>
+      <h2 class="sec-heading sr">Things I've built</h2>
+
+      <div class="projects-grid">
+        <article class="pcard sr" data-tilt>
+  <div class="pcard-num">01</div>
+  <div class="pcard-top">
+    <div class="pcard-emoji">✈️</div>
+    <div class="pcard-links">
+      <a href="https://github.com/Janhvi-Yadav/TripZo" class="pcard-link" title="GitHub" data-cursor-text="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </a>
+
+      <a href="https://trip-zo.vercel.app/" class="pcard-link" title="Live" data-cursor-text="Live Demo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <h3 class="pcard-title">Tripzo</h3>
+  <p class="pcard-sub">Travel Website</p>
+
+  <p class="pcard-desc">
+    A modern and responsive travel website UI designed for exploring destinations, trip planning, and travel experiences. Built with a clean interface, engaging design, and smooth user interaction.
+  </p>
+
+  <div class="pcard-tags">
+    <span>React.js</span>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+  </div>
+
+  <div class="pcard-glow"></div>
+</article>
+        <!-- Project Card 1 -->
+        <article class="pcard sr" data-tilt>
+          <div class="pcard-num">02</div>
+          <div class="pcard-top">
+            <div class="pcard-emoji">🛡️</div>
+            <div class="pcard-links">
+              <a href="https://github.com/Akkudixit89/NeuroDefend" class="pcard-link" title="GitHub" data-cursor-text="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <!-- <a href="#" class="pcard-link" title="Live" data-cursor-text="Live Demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a> -->
+            </div>
+          </div>
+          <h3 class="pcard-title">NeuroDefend</h3>
+          <p class="pcard-sub">AI-Based Cybersecurity System</p>
+          <p class="pcard-desc">ML-powered system detecting malicious URLs using models trained on phishing datasets. Flask web app with URL input, file uploads, and full evaluation metrics — accuracy, F1, precision, recall.</p>
+          <div class="pcard-tags">
+            <span>Python</span><span>Flask</span><span>Matplotlib</span>
+          </div>
+          <div class="pcard-glow"></div>
+        </article>
+
+        <!-- Project Card 2 — Featured -->
+        <article class="pcard featured sr" data-tilt>
+          <div class="pcard-num">03</div>
+          <div class="featured-badge">✦ Featured</div>
+          <div class="pcard-top">
+            <div class="pcard-emoji">🤖</div>
+            <div class="pcard-links">
+              <a href="https://github.com/Janhvi-Yadav/NexusAI" class="pcard-link" title="GitHub" data-cursor-text="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <a href="https://nexus-ai-drab-nine.vercel.app/" class="pcard-link" title="Live" data-cursor-text="Live Demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="pcard-title">NexusAI</h3>
+          <p class="pcard-sub">AI Chatbot Web Application</p>
+          <p class="pcard-desc">Full-stack AI chatbot with FastAPI backend and React.js frontend. Integrates Groq API for ultra-fast context-aware responses across Chat, Study, Research, and Document Analysis modes.</p>
+          <div class="pcard-tags">
+            <span>Python</span><span>FastAPI</span><span>React.js</span><span>Groq API</span>
+          </div>
+          <div class="pcard-glow"></div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="pcard sr" data-tilt>
+          <div class="pcard-num">04</div>
+          <div class="pcard-top">
+            <div class="pcard-emoji">🏠</div>
+            <div class="pcard-links">
+              <a href="https://github.com/Janhvi-Yadav/AirBnb" class="pcard-link" title="GitHub" data-cursor-text="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </a>
+              <!-- <a href="#" class="pcard-link" title="Live" data-cursor-text="Live Demo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a> -->
+            </div>
+          </div>
+          <h3 class="pcard-title">Airbnb Clone</h3>
+          <p class="pcard-sub">Full-Stack Web Application</p>
+          <p class="pcard-desc">Production-level rental platform inspired by Airbnb. RESTful APIs with Node.js & Express.js for auth, listings, and bookings. MongoDB handles all data storage efficiently.</p>
+          <div class="pcard-tags">
+            <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span>
+          </div>
+          <div class="pcard-glow"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section class="section achievements-section" id="achievements">
+    <div class="container">
+      <div class="sec-label sr">
+        <span class="sec-num">04</span>
+        <div class="sec-line"></div>
+        <span class="sec-word">Achievements</span>
+      </div>
+      <h2 class="sec-heading sr">Milestones & Credentials</h2>
+
+      <div class="ach-grid">
+        <div class="ach-card sr" data-index="0">
+          <div class="ach-top">
+            <span class="ach-icon">🏆</span>
+            <a href="https://leetcode.com/u/janhvi_1274/" target="_blank" class="ach-link" data-cursor-text="View">View ↗</a>
+          </div>
+          <h4>LeetCode</h4>
+          <p class="ach-big">200<span>+</span></p>
+          <p class="ach-desc">DSA problems solved across arrays, trees, graphs, DP, and more.</p>
+          <div class="ach-bar-wrap">
+            <div class="ach-mini-bar"><div class="ach-mini-fill" data-w="75"></div></div>
+            <span>Top 25%</span>
+          </div>
+        </div>
+
+        <div class="ach-card sr" data-index="1">
+          <div class="ach-top">
+            <span class="ach-icon">⭐</span>
+            <a href="https://www.hackerrank.com/profile/2301641720054_A" target="_blank" class="ach-link" data-cursor-text="View">View ↗</a>
+          </div>
+          <h4>HackerRank</h4>
+          <p class="ach-big">5<span>★</span></p>
+          <p class="ach-desc">5-star Problem Solving · 3-star Python & C badges.</p>
+          <div class="star-row">★★★★★</div>
+        </div>
+
+        <div class="ach-card sr" data-index="2">
+          <div class="ach-top">
+            <span class="ach-icon">📜</span>
+          </div>
+          <h4>Certifications</h4>
+          <ul class="cert-list">
+            <li>Udemy · Front-End Optimization</li>
+            <li>Udemy · Python & Flask</li>
+            <li>HackerRank · Problem Solving</li>
+            <li>HackerRank · Python</li>
+          </ul>
+        </div>
+
+        <div class="ach-card sr" data-index="3">
+          <div class="ach-top">
+            <span class="ach-icon">🎓</span>
+          </div>
+          <h4>Academics</h4>
+          <div class="acad-rows">
+            <div class="acad-row">
+              <span>Class X</span>
+              <div class="acad-bar"><div class="acad-fill" data-w="89"></div></div>
+              <span>89%</span>
+            </div>
+            <div class="acad-row">
+              <span>Class XII</span>
+              <div class="acad-bar"><div class="acad-fill" data-w="88.83"></div></div>
+              <span>88.83%</span>
+            </div>
+            <div class="acad-row">
+              <span>B.Tech</span>
+              <div class="acad-bar"><div class="acad-fill" data-w="78.1"></div></div>
+              <span>7.81 CGPA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESUME ===== -->
+  <section class="section resume-section" id="resume">
+    <div class="container">
+      <div class="sec-label sr">
+        <span class="sec-num">05</span>
+        <div class="sec-line"></div>
+        <span class="sec-word">Resume</span>
+      </div>
+      <div class="resume-wrap sr">
+        <div class="resume-card">
+          <div class="rc-bg"></div>
+          <div class="rc-content">
+            <div class="rc-left">
+              <div class="rc-icon-wrap">
+                <span class="rc-icon">📄</span>
+                <div class="rc-icon-glow"></div>
+              </div>
+              <div class="rc-info">
+                <h3>Janhvi Yadav — Resume</h3>
+                <p>Full Stack Developer · AI/ML · B.Tech CSE 2027</p>
+                <div class="rc-chips">
+                  <span>Python</span><span>React.js</span><span>FastAPI</span><span>ML</span>
+                </div>
+              </div>
+            </div>
+            <div class="rc-actions">
+              <a href="resume.pdf" target="_blank" class="rc-btn primary" data-cursor-text="View">
+                <span>View Resume</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a href="resume.pdf" download="Janhvi_Yadav_Resume.pdf" class="rc-btn ghost" data-cursor-text="Download">
+                <span>Download PDF</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="sec-label sr">
+        <span class="sec-num">06</span>
+        <div class="sec-line"></div>
+        <span class="sec-word">Contact</span>
+      </div>
+      <h2 class="sec-heading sr">Let's build something <em>extraordinary</em>.</h2>
+
+      <div class="contact-layout">
+        <div class="contact-left sr">
+          <p class="contact-sub">Open to internships, full-time roles, and exciting projects. Let's create something remarkable together.</p>
+          <div class="contact-channels">
+            <a href="mailto:janhviyadav1274@gmail.com" class="cc-item" data-cursor-text="Email">
+              <div class="cc-icon">✉️</div>
+              <div class="cc-body">
+                <span class="cc-label">Email</span>
+                <span class="cc-val">janhviyadav1274@gmail.com</span>
+              </div>
+              <span class="cc-arrow">→</span>
+            </a>
+            <a href="https://linkedin.com/in/janhviyadav" target="_blank" class="cc-item" data-cursor-text="LinkedIn">
+              <div class="cc-icon">💼</div>
+              <div class="cc-body">
+                <span class="cc-label">LinkedIn</span>
+                <span class="cc-val">linkedin.com/in/janhviyadav</span>
+              </div>
+              <span class="cc-arrow">→</span>
+            </a>
+            <a href="https://github.com/Janhvi-Yadav" target="_blank" class="cc-item" data-cursor-text="GitHub">
+              <div class="cc-icon">🐙</div>
+              <div class="cc-body">
+                <span class="cc-label">GitHub</span>
+                <span class="cc-val">github.com/Janhvi-Yadav</span>
+              </div>
+              <span class="cc-arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-right sr">
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="cf-group">
+              <input type="text" id="cfName" class="cf-input" placeholder=" " required autocomplete="name"/>
+              <label class="cf-label" for="cfName">Your Name</label>
+              <div class="cf-line"></div>
+            </div>
+            <div class="cf-group">
+              <input type="email" id="cfEmail" class="cf-input" placeholder=" " required autocomplete="email"/>
+              <label class="cf-label" for="cfEmail">Your Email</label>
+              <div class="cf-line"></div>
+            </div>
+            <div class="cf-group">
+              <input type="text" id="cfSubject" class="cf-input" placeholder=" "/>
+              <label class="cf-label" for="cfSubject">Subject</label>
+              <div class="cf-line"></div>
+            </div>
+            <div class="cf-group">
+              <textarea id="cfMsg" class="cf-input cf-textarea" placeholder=" " rows="4" required></textarea>
+              <label class="cf-label" for="cfMsg">Your Message</label>
+              <div class="cf-line"></div>
+            </div>
+            <button type="submit" class="cf-submit" id="cfSubmit">
+              <span class="cf-btn-text">Send Message</span>
+              <span class="cf-btn-arrow">→</span>
+              <div class="cf-btn-loader" id="cfLoader"></div>
+            </button>
+            <div class="cf-feedback" id="cfFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="foot-logo">JY<span class="dot">.</span></a>
+      <p class="foot-copy">© 2025 Janhvi Yadav</p>
+      <div class="foot-links">
+        <a href="https://linkedin.com/in/janhviyadav" target="_blank">LinkedIn</a>
+        <a href="https://github.com/Janhvi-Yadav" target="_blank">GitHub</a>
+        <a href="mailto:janhviyadav1274@gmail.com">Email</a>
+      </div>
+    </div>
+    <a href="#home" class="back-top" id="backTop" aria-label="Back to top">↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
